@@ -31,8 +31,6 @@ class BatchService
   private
 
   def xml_each_product(&block)
-    raise "No block given" unless block_given?
-
     xml_listener = XmlProductStream.new(&block)
     File.open(@xml_path) do |file|
       REXML::Document.parse_stream(file, xml_listener)
