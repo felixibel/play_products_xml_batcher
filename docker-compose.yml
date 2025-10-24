@@ -1,0 +1,22 @@
+services:
+  tests_via_ruby25:
+    platform: linux/amd64
+    image: ruby:2.5
+    volumes:
+      - .:/app
+    working_dir: /app
+    tty: true
+    command: >
+      bash -c "gem install bundler:2.3.26 &&
+               bundle install &&
+               ruby tests.rb"
+
+  tests_via_ruby3:
+    image: ruby:3.3
+    volumes:
+      - .:/app
+    working_dir: /app
+    tty: true
+    command: >
+      bash -c "bundle install &&
+               ruby tests.rb"

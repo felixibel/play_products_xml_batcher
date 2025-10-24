@@ -7,7 +7,7 @@ and submits it in batches to an external service.
 
 ### Prerequisites
 
-- Ruby 3.x
+- Ruby 2.5 or greater
 - Bundler
 
 ### Run it
@@ -32,4 +32,12 @@ ruby tests.rb
 
 # single files
 ruby tests/batcher_test.rb
+```
+
+Test if everything works in Ruby v2.5 and/or Ruby v3.3 via **docker-compose**
+
+```sh
+docker compose run --rm tests_via_ruby25
+# or
+docker compose run --rm tests_via_ruby3
 ```
