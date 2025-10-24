@@ -9,7 +9,7 @@ describe "BatchService" do
     )
 
     @external_service = ExternalServiceMock.new
-    @service.call(@external_service)
+    @service.run(@external_service)
 
     assert_equal 2, @external_service.call_count, "Didn't batch multiple products"
     assert_equal 2, @external_service.payloads.size

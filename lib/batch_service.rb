@@ -1,4 +1,3 @@
-require 'debug';
 require 'rexml/document'
 
 class BatchService
@@ -8,7 +7,7 @@ class BatchService
     @batcher = Batcher.new(batch_limit_bytes: batch_limit_bytes)
   end
 
-  def call(service)
+  def run(service)
     xml_each_product do |xml_item|
       product = item_to_hash(xml_item)
 
@@ -21,6 +20,8 @@ class BatchService
 
       @batcher.commit_prescans
     end
+
+    return if @batcher.all_scans.empty?
 
     service.call(@batcher.all_scans.to_json)
     @batcher.flush

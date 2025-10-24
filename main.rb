@@ -39,5 +39,5 @@ if file_path.nil?
   file_path = "tests/config/products-10samples.xml"
 end
 
-@service = BatchService.new(file_path)
-@service.call(ExternalService.new)
+service = BatchService.new(file_path)
+service.run(ExternalService.new)
