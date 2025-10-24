@@ -1,12 +1,12 @@
 require 'minitest/autorun'
 require 'rexml/document'
 
-describe "XmlProductStream" do
+describe "Xml::ProductStream" do
   describe "parsing multiple items" do
     it "should extract all items" do
       products = []
 
-      stream = XmlProductStream.new do |item|
+      stream = Xml::ProductStream.new do |item|
         products << item
       end
 
@@ -28,7 +28,7 @@ describe "XmlProductStream" do
     it "should still call the block with an empty hash" do
       products = []
 
-      stream = XmlProductStream.new do |item|
+      stream = Xml::ProductStream.new do |item|
         products << item
       end
 
