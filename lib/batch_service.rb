@@ -15,14 +15,14 @@ class BatchService
       @batcher.prescan(product)
 
       if @batcher.too_full?
-        service.call(@batcher.all_scans)
+        service.call(@batcher.all_scans.to_json)
         @batcher.flush
       end
 
       @batcher.commit_prescans
     end
 
-    service.call(@batcher.all_scans)
+    service.call(@batcher.all_scans.to_json)
     @batcher.flush
   end
 
