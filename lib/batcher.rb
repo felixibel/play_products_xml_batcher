@@ -9,20 +9,27 @@ class Batcher
     @batch_limit_bytes = batch_limit_bytes || DEFAULT_BATCH_LIMIT_BYTES
     @scanned_items = []
     @prescanned_items = []
+    @scanned_byte_size = 0
+    @prescanned_byte_size = 0
   end
 
   def prescan(item)
     @prescanned_items << item
+    @prescanned_byte_size += item.to_json.bytesize
   end
 
   def commit_prescans
     @scanned_items.concat(@prescanned_items)
+    @scanned_byte_size += @prescanned_byte_size
     @prescanned_items = []
+    @prescanned_byte_size = 0
   end
 
   def flush
     @scanned_items = []
     @prescanned_items = []
+    @scanned_byte_size = 0
+    @prescanned_byte_size = 0
   end
 
   def all_scans
@@ -30,7 +37,6 @@ class Batcher
   end
 
   def too_full?
-    total_byte_size = all_scans.map { |item| item.to_json.bytesize }.sum
-    total_byte_size > @batch_limit_bytes
+    (@scanned_byte_size + @prescanned_byte_size) > @batch_limit_bytes
   end
 end
