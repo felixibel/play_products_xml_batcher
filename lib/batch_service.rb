@@ -1,17 +1,30 @@
-require 'rexml/document'
 require 'debug';
+require 'rexml/document'
+require_relative 'batcher'
 
 class BatchService
-  def initialize(xml_path)
+  def initialize(xml_path, batch_limit_bytes: nil)
     @xml_path = xml_path
     @payloads = []
+    @batcher = Batcher.new(batch_limit_bytes: batch_limit_bytes)
   end
 
   def call(service)
     xml_each_product do |xml_item|
       product = item_to_hash(xml_item)
-      service.call(product)
+
+      @batcher.prescan(product)
+
+      if @batcher.too_full?
+        service.call(@batcher.all_scans)
+        @batcher.flush
+      end
+
+      @batcher.commit_prescans
     end
+
+    service.call(@batcher.all_scans)
+    @batcher.flush
   end
 
   private
