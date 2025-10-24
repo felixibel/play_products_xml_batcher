@@ -14,7 +14,7 @@ Will take huge XML files, parse [Google Merchant Products](https://support.googl
 
 ```sh
 # all
-ruby -e "Dir['tests/*.rb'].each { |f| require_relative f }"
+ruby tests.rb
 
 # single files
 ruby tests/batcher_test.rb
