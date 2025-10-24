@@ -1,6 +1,5 @@
 
 require 'minitest/autorun'
-require_relative '../lib/batch_service'
 
 describe "BatchService" do
   it "should read the XML file with 10 products" do

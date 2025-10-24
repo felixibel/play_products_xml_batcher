@@ -1,6 +1,5 @@
 require 'minitest/autorun'
 require 'rexml/document'
-require_relative '../../lib/xml/xml_product_stream'
 
 describe "XmlProductStream" do
   describe "parsing multiple items" do

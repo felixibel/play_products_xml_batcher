@@ -1,7 +1,5 @@
 require 'debug';
 require 'rexml/document'
-require_relative 'batcher'
-require_relative 'xml/xml_product_stream'
 
 class BatchService
   def initialize(xml_path, batch_limit_bytes: nil)

@@ -1,7 +1,6 @@
 
 require 'minitest/autorun'
 require 'json'
-require_relative '../lib/batcher'
 
 describe "BatcherTest" do
 
