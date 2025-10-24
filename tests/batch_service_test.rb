@@ -1,12 +1,12 @@
 
 require 'minitest/autorun'
-require_relative '../lib/batcher'
+require_relative '../lib/batch_service'
 
-describe "Batcher" do
+describe "BatchService" do
   it "should read the XML file with 10 products" do
-    @batcher = Batcher.new('tests/config/products-10samples.xml')
+    @service = BatchService.new('tests/config/products-10samples.xml')
     @external_service = ExternalServiceMock.new
-    @batcher.call(@external_service)
+    @service.call(@external_service)
 
     # TODO: Later batch it! Not 10 (per product), but 2 with 5 items please.
     assert_equal 10, @external_service.call_count, "Didn't batch multiple products"

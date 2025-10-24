@@ -1,7 +1,7 @@
 require 'rexml/document'
 require 'debug';
 
-class Batcher
+class BatchService
   def initialize(xml_path)
     @xml_path = xml_path
     @payloads = []
