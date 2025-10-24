@@ -1,6 +1,7 @@
 require 'debug';
 require 'rexml/document'
 require_relative 'batcher'
+require_relative 'xml/xml_product_stream'
 
 class BatchService
   def initialize(xml_path, batch_limit_bytes: nil)
@@ -32,20 +33,17 @@ class BatchService
   def xml_each_product(&block)
     raise "No block given" unless block_given?
 
-    # TODO: Stream this XML file for a lower memory footprint
-    xml_string = File.read(@xml_path)
-    doc = REXML::Document.new(xml_string)
-
-    doc.elements.each('rss/channel/item') do |item|
-      block.call(item)
+    xml_listener = XmlProductStream.new(&block)
+    File.open(@xml_path) do |file|
+      REXML::Document.parse_stream(file, xml_listener)
     end
   end
 
   def item_to_hash(xml_item)
     {
-      id: xml_item.elements['g:id']&.text&.to_i,
-      title: xml_item.elements['title']&.text,
-      description: xml_item.elements['description']&.text,
+      id: xml_item[:id],
+      title: xml_item[:title],
+      description: xml_item[:description],
     }
   end
 end
