@@ -18,6 +18,13 @@ Will take huge XML files, parse [Google Merchant Products](https://support.googl
 bundle install
 ```
 
+### Run it
+
+- Using the tests/config/products-10samples.xml test file:
+`ruby main.rb`
+- Using your own XML test file:
+`ruby main.rb --file_path=/path/to/my/file.xml`
+
 ### Running Tests
 
 ```sh
